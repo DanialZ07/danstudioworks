@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2.2">
+  <link rel="stylesheet" href="assets/css/style.css?v=2.3">
 
 
 
@@ -92,11 +92,19 @@
        HEADER: Gallery Title & Filter Categories
        ====================================================================== -->
   <header class="projects-header container">
+    <div class="projects-aurora" aria-hidden="true">
+      <div class="projects-orb projects-orb--cyan"></div>
+      <div class="projects-orb projects-orb--magenta"></div>
+    </div>
+
     <div class="projects-header-inner reveal">
-      <p class="projects-eyebrow">Selected Work</p>
-      <h1 class="projects-title">Projects</h1>
+      <div class="projects-eyebrow">
+        <span class="eyebrow-pulse" aria-hidden="true"></span>
+        <span>Selected Work</span>
+      </div>
+      <h1 class="projects-title">Our <span class="gradient-text">Projects</span></h1>
       <p class="projects-subtitle">
-        Selected websites and digital platforms built for clients.
+        Hand-crafted websites and digital platforms engineered for speed, clarity, and real business impact.
       </p>
 
       <!-- Category Filter Bar -->
@@ -120,8 +128,10 @@
       <!-- PROJECT 01: SRAI Qhalif -->
       <article class="project-card project-card--featured reveal" data-category="web-design" data-project="srai-qhalif" id="srai-qhalif">
         <div class="project-media">
+          <div class="project-media-glow" aria-hidden="true"></div>
           <div class="project-media-frame">
             <img src="assets/images/portfolio/srai-qhalif-hero-mockup.jpg" alt="SRAI Qhalif Educational Portal website preview" width="1024" height="576">
+            <div class="project-media-sheen" aria-hidden="true"></div>
           </div>
         </div>
 
@@ -130,22 +140,22 @@
             <span class="project-category">Education Portal</span>
             <span class="project-status">
               <span class="status-dot" aria-hidden="true"></span>
-              Live
+              <span>Live</span>
             </span>
           </div>
 
           <h2 class="project-title">SRAI Qhalif Educational Portal</h2>
 
           <p class="project-summary">
-            Multi-page official website for Sekolah Rendah Agama Integrasi Qhalif &amp; Tadika Sinar Bestari, featuring facility galleries, curriculum pages, and direct enrollment links.
+            Multi-page official website for <strong>Sekolah Rendah Agama Integrasi Qhalif &amp; Tadika Sinar Bestari</strong>, built with interactive <strong>facility galleries</strong>, curriculum pages, and <strong>direct enrollment routing</strong>.
           </p>
 
           <dl class="project-specs">
-            <div class="project-spec">
+            <div class="project-spec project-spec--cyan">
               <dt>Timeline</dt>
               <dd>Oct – Nov 2026</dd>
             </div>
-            <div class="project-spec">
+            <div class="project-spec project-spec--magenta">
               <dt>Scope</dt>
               <dd>UI/UX, Frontend, DNS</dd>
             </div>
@@ -153,8 +163,8 @@
 
           <div class="project-actions">
             <button type="button" class="project-action-primary" data-trigger="srai-qhalif">
-              <span>Case Study</span>
-              <svg class="action-icon action-icon-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <span>View Case Study</span>
+              <svg class="action-icon action-icon-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"/>
                 <path d="m12 5 7 7-7 7"/>
               </svg>
@@ -162,7 +172,7 @@
 
             <a href="https://srai.qhalif.edu.my/" target="_blank" rel="noopener noreferrer" class="project-action-link">
               <span>srai.qhalif.edu.my</span>
-              <svg class="action-icon action-icon-external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="action-icon action-icon-external" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M7 17 17 7"/>
                 <path d="M7 7h10v10"/>
               </svg>
@@ -185,8 +195,10 @@
        ====================================================================== -->
   <div class="modal-overlay" id="case-study-modal" role="dialog" aria-modal="true" aria-labelledby="modal-case-title">
     <div class="modal case-modal">
+      <div class="case-modal-aurora" aria-hidden="true"></div>
+
       <button type="button" class="modal-close" aria-label="Close Case Study">
-        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.25" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
@@ -196,11 +208,13 @@
           <span class="project-category">Case Study</span>
           <span class="project-status">
             <span class="status-dot" aria-hidden="true"></span>
-            Live
+            <span>Live</span>
           </span>
         </div>
 
-        <h2 id="modal-case-title" class="case-modal-title">SRAI Qhalif Educational Portal</h2>
+        <h2 id="modal-case-title" class="case-modal-title">
+          SRAI Qhalif <span class="gradient-text">Educational Portal</span>
+        </h2>
 
         <dl class="case-meta-grid">
           <div class="case-meta-item">
@@ -213,67 +227,105 @@
           </div>
           <div class="case-meta-item">
             <dt>Stack</dt>
-            <dd>HTML5, Vanilla JS, Tailwind CSS, Cloudflare, MYNIC</dd>
+            <dd>HTML5 · Vanilla JS · Tailwind CSS · Cloudflare · MYNIC</dd>
           </div>
         </dl>
       </header>
 
       <div class="case-modal-preview">
         <img src="assets/images/portfolio/srai-qhalif-hero-mockup.jpg" alt="SRAI Qhalif Educational Portal website preview" width="1024" height="576">
+        <div class="project-media-sheen" aria-hidden="true"></div>
       </div>
 
       <div class="case-modal-sections">
         <section class="case-section">
           <h3 class="case-section-heading">The Brief</h3>
           <p class="case-section-copy">
-            Sekolah Rendah Agama Integrasi Qhalif &amp; Tadika Sinar Bestari previously relied on scattered social media posts for parent inquiries and school updates. They needed a dedicated official website to present academic programs, showcase campus facilities, and streamline student enrollment.
+            <strong>Sekolah Rendah Agama Integrasi Qhalif &amp; Tadika Sinar Bestari</strong> previously relied on scattered social media posts for parent inquiries and school updates. They needed a dedicated, authoritative official website to present <strong>academic programs</strong>, showcase <strong>campus facilities</strong>, and streamline <strong>student enrollment</strong>.
           </p>
         </section>
 
         <section class="case-section">
-          <h3 class="case-section-heading">Architecture &amp; Build</h3>
+          <h3 class="case-section-heading case-section-heading--magenta">Architecture &amp; Build</h3>
           <div class="case-pillars-grid">
-            <div class="case-pillar">
-              <span class="case-pillar-index">01</span>
-              <h4>Frontend</h4>
-              <p>Multi-page responsive architecture built with semantic HTML5, modular ES6+ JavaScript, and Tailwind CSS for fast rendering without heavy framework overhead.</p>
+            <div class="case-pillar case-pillar--cyan">
+              <div class="case-pillar-top">
+                <span class="case-pillar-index">01</span>
+                <span class="case-pillar-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                  </svg>
+                </span>
+              </div>
+              <h4>Frontend Architecture</h4>
+              <p>Multi-page responsive build using <strong>semantic HTML5</strong>, modular <strong>ES6+ JavaScript</strong>, and <strong>Tailwind CSS</strong> for sub-second rendering without heavy framework bloat.</p>
             </div>
 
-            <div class="case-pillar">
-              <span class="case-pillar-index">02</span>
-              <h4>Visual System</h4>
-              <p>Subtle Islamic geometric accents paired with clean typography, frosted navigation, an accessible mobile bottom bar, and lightweight page transitions.</p>
+            <div class="case-pillar case-pillar--magenta">
+              <div class="case-pillar-top">
+                <span class="case-pillar-index">02</span>
+                <span class="case-pillar-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                  </svg>
+                </span>
+              </div>
+              <h4>Visual System &amp; Motion</h4>
+              <p>Traditional <strong>Islamic geometric accents</strong> paired with clean typography, frosted glass navigation, an accessible <strong>mobile thumb dock</strong>, and smooth page transitions.</p>
             </div>
 
-            <div class="case-pillar">
-              <span class="case-pillar-index">03</span>
+            <div class="case-pillar case-pillar--violet">
+              <div class="case-pillar-top">
+                <span class="case-pillar-index">03</span>
+                <span class="case-pillar-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                  </svg>
+                </span>
+              </div>
               <h4>Interactive Flows</h4>
-              <p>Tabbed curriculum views, responsive Lightbox facility galleries (classrooms, Bilik Isolasi, surau), and direct WhatsApp &amp; Google Forms enrollment routing.</p>
+              <p>Tabbed curriculum views, responsive <strong>Lightbox facility galleries</strong> (classrooms, Bilik Isolasi, surau), and direct <strong>WhatsApp &amp; Google Forms</strong> enrollment routing.</p>
             </div>
 
-            <div class="case-pillar">
-              <span class="case-pillar-index">04</span>
+            <div class="case-pillar case-pillar--emerald">
+              <div class="case-pillar-top">
+                <span class="case-pillar-index">04</span>
+                <span class="case-pillar-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                  </svg>
+                </span>
+              </div>
               <h4>Infrastructure &amp; SEO</h4>
-              <p>Official MYNIC <code>.edu.my</code> registration via Exabytes, Cloudflare DNS with universal SSL and edge caching, Open Graph metadata, canonical URLs, and XML sitemaps.</p>
+              <p>Official MYNIC <code>.edu.my</code> registration via Exabytes, <strong>Cloudflare DNS</strong> with universal SSL and edge caching, Open Graph cards, canonical URLs, and XML sitemaps.</p>
             </div>
           </div>
         </section>
 
         <section class="case-section case-deliverables">
-          <h3 class="case-section-heading">Delivered</h3>
+          <h3 class="case-section-heading case-section-heading--emerald">Delivered Outcomes</h3>
           <ul class="case-deliverables-list">
-            <li>Production deployment running on verified <strong>srai.qhalif.edu.my</strong> domain with global Cloudflare caching.</li>
-            <li>Dedicated facility showcase galleries for classrooms, Bilik Isolasi, and prayer halls.</li>
-            <li>Streamlined parent enrollment via direct WhatsApp click-to-chat and Google Forms intake.</li>
+            <li>
+              <svg class="deliverable-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Verified Live Production:</strong> Running continuously on <strong>srai.qhalif.edu.my</strong> with global Cloudflare edge caching and sub-second loads.</span>
+            </li>
+            <li>
+              <svg class="deliverable-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>High-Res Facility Showcase:</strong> Interactive Lightbox galleries highlighting classrooms, Bilik Isolasi, and prayer halls.</span>
+            </li>
+            <li>
+              <svg class="deliverable-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Direct Parent Conversions:</strong> Streamlined intake via instant WhatsApp click-to-chat and Google Forms routing.</span>
+            </li>
           </ul>
         </section>
       </div>
 
       <footer class="case-modal-footer">
-        <a href="packages.html" class="btn btn-ghost">Request Similar Project</a>
+        <a href="packages.html" class="btn btn-ghost case-secondary-btn">Request Similar Project</a>
         <a href="https://srai.qhalif.edu.my/" target="_blank" rel="noopener noreferrer" class="btn btn-primary case-visit-btn">
           <span>Visit srai.qhalif.edu.my</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M7 17 17 7"/>
             <path d="M7 7h10v10"/>
           </svg>
@@ -305,6 +357,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/app.js?v=2.2"></script>
+  <script src="assets/js/app.js?v=2.3"></script>
 </body>
 </html>
