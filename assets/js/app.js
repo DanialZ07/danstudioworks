@@ -227,33 +227,58 @@
   function initProjectFilters() {
     const filterBtns = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
+    const emptyState = document.getElementById('projects-empty');
+    const resetBtn = document.getElementById('projects-reset-filter');
     if (!filterBtns.length || !projectCards.length) return;
+
+    function applyFilter(filter) {
+      let visibleCount = 0;
+
+      filterBtns.forEach(b => {
+        const isActive = (b.getAttribute('data-filter') || 'all') === filter;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      projectCards.forEach(card => {
+        const categories = (card.getAttribute('data-category') || '').split(/\s+/).filter(Boolean);
+        const matches = filter === 'all' || categories.includes(filter);
+
+        if (matches) {
+          visibleCount += 1;
+          card.style.display = '';
+          requestAnimationFrame(() => {
+            card.style.opacity = '1';
+            card.style.transform = '';
+          });
+        } else {
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(8px)';
+          setTimeout(() => {
+            const currentActive = document.querySelector('.filter-btn.active');
+            const activeFilter = currentActive ? (currentActive.getAttribute('data-filter') || 'all') : 'all';
+            const stillHidden = activeFilter !== 'all' && !categories.includes(activeFilter);
+            if (stillHidden) {
+              card.style.display = 'none';
+            }
+          }, 200);
+        }
+      });
+
+      if (emptyState) {
+        emptyState.hidden = visibleCount > 0;
+      }
+    }
 
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const filter = btn.getAttribute('data-filter') || 'all';
-
-        projectCards.forEach(card => {
-          const category = card.getAttribute('data-category') || '';
-          if (filter === 'all' || category === filter) {
-            card.style.display = 'flex';
-            setTimeout(() => {
-              card.style.opacity = '1';
-              card.style.transform = 'translateY(0)';
-            }, 20);
-          } else {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(12px)';
-            setTimeout(() => {
-              card.style.display = 'none';
-            }, 250);
-          }
-        });
+        applyFilter(btn.getAttribute('data-filter') || 'all');
       });
     });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => applyFilter('all'));
+    }
   }
 
   /* ==========================================================================
@@ -264,7 +289,7 @@
     const modal = document.getElementById('case-study-modal');
     if (!modal) return;
 
-    const trigger = document.querySelector('.project-card[data-project="srai-qhalif"], [data-trigger="srai-qhalif"]');
+    const triggers = document.querySelectorAll('.project-card[data-project="srai-qhalif"], [data-trigger="srai-qhalif"]');
     const closeButtons = modal.querySelectorAll('.modal-close');
 
     function openModal() {
@@ -277,12 +302,13 @@
       document.body.style.overflow = '';
     }
 
-    if (trigger) {
+    triggers.forEach(trigger => {
       trigger.addEventListener('click', (e) => {
         if (e.target.closest('a:not(.project-card)')) return;
+        e.stopPropagation();
         openModal();
       });
-    }
+    });
 
     closeButtons.forEach(btn => btn.addEventListener('click', closeModal));
 
