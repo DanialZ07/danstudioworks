@@ -343,25 +343,27 @@
      ========================================================================== */
 
   function initPricingTiers() {
-    /* Handle "Select" package button click on packages.html with smooth transition */
+    /* Handle package CTA button click on packages.html with smooth transition */
     document.querySelectorAll('.pkg-select-btn, .start-project-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
+        if (btn.disabled || btn.getAttribute('aria-disabled') === 'true') {
+          e.preventDefault();
+          return;
+        }
+
         e.preventDefault();
 
         const packageName = btn.getAttribute('data-package') || '';
         const targetUrl = btn.getAttribute('data-target') || 'apply.html';
         sessionStorage.setItem('dsw_selected_package', packageName);
 
-        // Required 600ms transition:
-        // prevent default click, change text to "Selected",
-        // change background to #22D3EE and text to #07080E, apply transform: scale(0.95)
-        btn.textContent = 'Selected';
-        btn.style.transition = 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)';
-        btn.style.background = '#22D3EE';
-        btn.style.backgroundColor = '#22D3EE';
-        btn.style.color = '#07080E';
-        btn.style.borderColor = '#22D3EE';
-        btn.style.transform = 'scale(0.95)';
+        const labelEl = btn.querySelector('.pkg-cta-label');
+        if (labelEl) {
+          labelEl.textContent = 'Selected';
+        } else {
+          btn.textContent = 'Selected';
+        }
+        btn.classList.add('is-selected');
         btn.style.pointerEvents = 'none';
 
         // Derive clean slug for URL parameter
@@ -373,17 +375,54 @@
           selectedTier = 'premium';
         } else if (lower.includes('starter')) {
           selectedTier = 'starter';
+        } else if (lower.includes('custom')) {
+          selectedTier = 'custom';
         } else {
           selectedTier = lower.replace(/\s+/g, '-');
         }
 
         setTimeout(() => {
-          window.location.href = 'apply.html?package=' + selectedTier;
-        }, 600);
+          window.location.href = targetUrl + '?package=' + encodeURIComponent(selectedTier);
+        }, 550);
       });
     });
 
-    /* Locked Tier 4 inline notification form toggle */
+    /* Mouse-tracking radial spotlight sheen for active pricing cards & banner */
+    if (!prefersReducedMotion) {
+      document.querySelectorAll('[data-spotlight]').forEach(el => {
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          el.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          el.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    /* Smooth collapsible FAQ accordions */
+    document.querySelectorAll('[data-faq-accordion]').forEach(accordion => {
+      const items = accordion.querySelectorAll('.faq-item');
+      items.forEach(item => {
+        const trigger = item.querySelector('.faq-trigger');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', () => {
+          const isOpen = item.classList.contains('is-open');
+
+          items.forEach(other => {
+            if (other !== item) {
+              other.classList.remove('is-open');
+              const otherTrigger = other.querySelector('.faq-trigger');
+              if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+            }
+          });
+
+          item.classList.toggle('is-open', !isOpen);
+          trigger.setAttribute('aria-expanded', String(!isOpen));
+        });
+      });
+    });
+
+    /* Legacy Locked Tier inline notification form toggle (if present) */
     const notifyBtn = document.querySelector('.notify-toggle-btn');
     const notifyContainer = document.querySelector('.notify-form-container');
     if (notifyBtn && notifyContainer) {
@@ -428,14 +467,17 @@
     const selectedPkgInput = document.getElementById('selected-package');
     if (selectedPkgInput) {
       const cleanPkg = pkgParam.trim();
+      const lowerPkg = cleanPkg.toLowerCase();
       let formattedTitle = cleanPkg.charAt(0).toUpperCase() + cleanPkg.slice(1).toLowerCase();
-      if (cleanPkg.toLowerCase() === 'starter') {
-        formattedTitle = 'Starter (RM 800 – 1,200)';
-      } else if (cleanPkg.toLowerCase() === 'professional') {
-        formattedTitle = 'Professional (RM 1,800 – 2,500)';
-      } else if (cleanPkg.toLowerCase() === 'premium') {
-        formattedTitle = 'Premium (RM 3,000 – 4,500)';
-      } else if (cleanPkg.toLowerCase().includes('enterprise')) {
+      if (lowerPkg === 'starter') {
+        formattedTitle = 'Starter (From RM 800)';
+      } else if (lowerPkg === 'professional') {
+        formattedTitle = 'Professional (From RM 1,800)';
+      } else if (lowerPkg === 'premium') {
+        formattedTitle = 'Premium (From RM 3,500)';
+      } else if (lowerPkg === 'custom') {
+        formattedTitle = 'Custom Scope Inquiry';
+      } else if (lowerPkg.includes('enterprise')) {
         formattedTitle = 'Tier 4: Enterprise & SaaS Custom';
       }
       selectedPkgInput.value = formattedTitle;
